@@ -1,0 +1,29 @@
+{
+  "tasks": [
+    "digits_binary",
+    "wine"
+  ],
+  "methods": [
+    "custom-newton-cg",
+    "saga",
+    "newton-cg",
+    "lbfgs"
+  ],
+  "lam": 1.0,
+  "seed": 42,
+  "repeats": 1,
+  "warmups": 0,
+  "test_fraction": 0.2,
+  "validation_fraction": 0.2,
+  "solver": {
+    "max_outer": 100,
+    "max_cg": 200,
+    "gradient_atol": 1e-06,
+    "gradient_rtol": 0.0,
+    "cg_rtol": 0.01,
+    "damping": 1e-10,
+    "max_backtracks": 40
+  },
+  "baseline_tolerance": 1e-08,
+  "baseline_max_iter": 50000
+}

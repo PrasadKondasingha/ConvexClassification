@@ -1,0 +1,17 @@
+# Ignore everything at the project root except the source and project inputs.
+/*
+!/.gitignore
+!/src/
+!/tests/
+!/configs/
+!/project.pdf
+!/README.md
+!/pyproject.toml
+!/cot5615fa26_project_desiderata.pdf
+!/out/report.pdf
+
+# Exclude generated files within the allowed directories.
+.DS_Store
+__pycache__/
+*.py[cod]
+*.egg-info/

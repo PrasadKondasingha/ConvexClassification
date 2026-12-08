@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "convex-classification"
+version = "0.1.0"
+description = "Convex classification models and supporting utilities"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.2,<3",
+    "scipy>=1.15,<1.16",
+    "scikit-learn==1.6.1",
+    "matplotlib>=3.10,<3.11",
+    "threadpoolctl>=3.6,<4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3,<9"]
+
+[project.scripts]
+convex-part-a = "convex_classification.experiments:main"
+convex-part-a-plots = "convex_classification.plotting:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
