@@ -6,11 +6,22 @@ Part B, covering nonstandard activations, is pending. The [project report](repor
 
 ## Setup and verification
 
-Use Python 3.13. Install the package and its development dependencies from [pyproject.toml](pyproject.toml), then run the tests from the repository root:
+Use Python 3.13. Create a virtual environment, then install the locked dependencies and editable package from the repository root:
 
 ```sh
-python3.13 -m pip install -e ".[dev]"
-python3.13 -m pytest tests -q
+python3.13 -m venv .venv
+make setup
+make check
+```
+
+`make format` formats all Python source, tests, and report tools with Ruff. `make lint-fix` applies safe lint fixes and formats the files. `make check` checks formatting, lint, spelling, and tests without rewriting files. Run individual checks with `make format-check`, `make lint`, `make spellcheck`, or `make test`. To use another environment, pass its interpreter as `make check PYTHON=/path/to/python`.
+
+Ruff checks imports, unused code, common errors, and Python compatibility. Codespell checks source, Markdown, LaTeX, configuration, filenames, and saved text results. Virtual environments, caches, generated report inputs, build outputs, and binary files are excluded. The spelling exception for `\Alph` preserves the LaTeX command for uppercase alphabetic numbering.
+
+To reproduce the benchmark and its plots:
+
+```sh
+.venv/bin/python -m convex_classification.experiments --config configs/part_a.json --output results/part_a
 ```
 
 The suite covers objective and derivative calculations, numerical stability, regularization, preprocessing, optimizer behavior, dataset splits, and agreement with scikit-learn. The datasets used by the experiment code are bundled with scikit-learn.
@@ -36,13 +47,13 @@ from convex_classification.binary_logistic import BinaryLogistic
 from convex_classification.multiclass import SoftmaxRegression
 from convex_classification.optim import newton_cg
 
-X = np.array([[-1., 1.], [1., 1.]])
-binary = BinaryLogistic(X, [0, 1], lam=1.)
+X = np.array([[-1.0, 1.0], [1.0, 1.0]])
+binary = BinaryLogistic(X, [0, 1], lam=1.0)
 result = newton_cg(binary)
 print(result.status, result.gradient_norm, binary.predict(result.weights))
 
-X3 = np.array([[-1., 1.], [0., 1.], [1., 1.]])
-softmax = SoftmaxRegression(X3, [0, 1, 2], lam=1.)
+X3 = np.array([[-1.0, 1.0], [0.0, 1.0], [1.0, 1.0]])
+softmax = SoftmaxRegression(X3, [0, 1, 2], lam=1.0)
 reduced = softmax.reduced()
 result = newton_cg(reduced)
 W = reduced.expand(result.weights)

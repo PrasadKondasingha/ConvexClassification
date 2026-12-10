@@ -39,9 +39,13 @@ def test_softplus_stability():
 
 
 def test_binary_loss():
-    assert abs(BinaryLogistic([[2, 1]], [1], 0).value([1, 0]) - 0.1269280110429725) < 1e-12
+    assert (
+        abs(BinaryLogistic([[2, 1]], [1], 0).value([1, 0]) - 0.1269280110429725) < 1e-12
+    )
 
-    assert abs(BinaryLogistic([[2, 1]], [0], 0).value([1, 0]) - 2.1269280110429725) < 1e-12
+    assert (
+        abs(BinaryLogistic([[2, 1]], [0], 0).value([1, 0]) - 2.1269280110429725) < 1e-12
+    )
 
     print("PASS: binary loss")
 
@@ -107,20 +111,20 @@ def test_predictions():
     print("PASS: predictions")
 
 
-@pytest.mark.parametrize('dtype', [bool, np.uint8, np.int64, np.float64])
+@pytest.mark.parametrize("dtype", [bool, np.uint8, np.int64, np.float64])
 def test_label_dtypes_give_the_same_loss_and_derivatives(dtype):
     X = [[-2, 1], [2, 1]]
     model = BinaryLogistic(X, np.array([0, 1], dtype=dtype), 0)
-    w = np.array([1., 0.])
+    w = np.array([1.0, 0.0])
     assert model.value(w) == pytest.approx(2 * math.log1p(math.exp(-2)))
     np.testing.assert_allclose(model.gradient(w), [-4 * sigmoid(-2), 0], atol=1e-15)
 
 
-@pytest.mark.parametrize('score', [-40., 0., 40., -1000., 1000.])
+@pytest.mark.parametrize("score", [-40.0, 0.0, 40.0, -1000.0, 1000.0])
 def test_curvature_matches_analytic_logistic_curvature(score):
     model = BinaryLogistic([[1, 1]], [1], 0)
     tail = math.exp(-abs(score))
-    expected = tail / (1 + tail)**2
-    with np.errstate(over='raise', invalid='raise'):
+    expected = tail / (1 + tail) ** 2
+    with np.errstate(over="raise", invalid="raise"):
         actual = model.hvp([score, 0], [1, 0])
     np.testing.assert_allclose(actual, [expected, expected], rtol=1e-14, atol=0)

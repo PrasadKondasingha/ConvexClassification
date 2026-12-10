@@ -10,7 +10,7 @@ def test_numerical_gradient():
 
     numerical = numerical_gradient(lambda w: regularization.regularization(w, lam), w)
 
-    for a, n in zip(analytical, numerical):
+    for a, n in zip(analytical, numerical, strict=True):
         assert abs(a - n) < 1e-8
 
     print("PASS: numerical gradient verification")

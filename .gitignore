@@ -7,6 +7,8 @@
 !/project.pdf
 !/README.md
 !/pyproject.toml
+!/Makefile
+!/requirements.lock
 !/cot5615fa26_project_desiderata.pdf
 !/report/
 /report/*

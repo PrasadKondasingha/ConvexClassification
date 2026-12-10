@@ -1,4 +1,35 @@
+import pytest
+
 from convex_classification import regularization
+
+
+@pytest.mark.parametrize(
+    "function",
+    [
+        regularization.regularization,
+        regularization.regularization_gradient,
+        regularization.regularization_hvp,
+    ],
+)
+@pytest.mark.parametrize(
+    "weights,lam",
+    [
+        ([], 1),
+        ([1, float("nan")], 1),
+        ([1, 2], -1),
+        ([1, 2], float("inf")),
+        ([[1], [2]], 1),
+        (["1", 2], 1),
+    ],
+)
+def test_invalid_regularization_input(function, weights, lam):
+    with pytest.raises(ValueError):
+        function(weights, lam)
+
+
+def test_bias_only_regularization():
+    assert regularization.regularization([5.0], 1.0) == 0.0
+    assert regularization.regularization_gradient([5.0], 1.0) == [0.0]
 
 
 def test_regularization():
@@ -12,7 +43,9 @@ def test_regularization():
     # Changing bias must not affect the penalty.
     w2 = [2.0, 3.0, 100.0]
 
-    assert regularization.regularization(w, lam) == regularization.regularization(w2, lam)
+    assert regularization.regularization(w, lam) == regularization.regularization(
+        w2, lam
+    )
 
     # No regularization.
     assert regularization.regularization(w, 0.0) == 0.0
@@ -28,7 +61,7 @@ def test_regularization_gradient():
 
     result = regularization.regularization_gradient(w, lam)
 
-    for actual, target in zip(result, expected):
+    for actual, target in zip(result, expected, strict=True):
         assert abs(actual - target) < 1e-9
 
     print("PASS: regularization_gradient")
@@ -42,8 +75,7 @@ def test_regularization_hvp():
 
     result = regularization.regularization_hvp(v, lam)
 
-    for actual, target in zip(result, expected):
+    for actual, target in zip(result, expected, strict=True):
         assert abs(actual - target) < 1e-9
 
     print("PASS: regularization_hvp")
-

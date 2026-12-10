@@ -8,8 +8,6 @@ def numerical_gradient(objective, w, eps=1e-5):
         w_plus[j] += eps
         w_minus[j] -= eps
 
-        derivative = (objective(w_plus) - objective(w_minus)) / (2 * eps)
-
-        gradient.append(derivative)
+        gradient.append((objective(w_plus) - objective(w_minus)) / (2 * eps))
 
     return gradient
