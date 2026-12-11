@@ -12,7 +12,7 @@
 !/cot5615fa26_project_desiderata.pdf
 !/report/
 /report/*
-!/report/report.pdf
+!/report/Project Report.pdf
 
 # Exclude generated files within the allowed directories.
 .DS_Store
